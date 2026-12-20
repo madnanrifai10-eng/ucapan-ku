@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For SAYANGKUU ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+    radial-gradient(circle at top, #a83255, transparent 55%),
+    linear-gradient(135deg, #26000d, #680d29, #b83259);
+    font-family: Georgia, serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 480px;
+    padding: 32px 22px;
+    background: rgba(65, 0, 22, 0.78);
+    border: 1px solid rgba(255,215,180,.5);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5),
+                0 0 25px rgba(255,80,120,.2);
+    backdrop-filter: blur(12px);
+    position: relative;
+}
+
+h1 {
+    color: #ffd6df;
+    font-size: 32px;
+    margin: 20px 0;
+    text-shadow: 0 0 15px #ff648c;
+}
+
+p {
+    line-height: 1.9;
+    font-size: 16px;
+    color: #ffe9ed;
+}
+
+button {
+    border: 1px solid #ffd3b0;
+    background: linear-gradient(45deg,#a3133e,#f05a7e);
+    color: white;
+    padding: 14px 23px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 10px 5px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px #0005;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: linear-gradient(45deg,#e83e68,#ff9aaf);
+}
+
+.hidden {
+    display: none;
+}
+
+.photo {
+    width: 210px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid #ffd5bb;
+    margin: 20px 0;
+    box-shadow: 0 0 25px #ff7899;
+}
+
+.name {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffcfdb;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff6688;
+}
+
+.message-box {
+    background: linear-gradient(135deg,
+        rgba(130,10,45,.8),
+        rgba(190,40,80,.5));
+    border: 1px solid rgba(255,215,180,.5);
+    padding: 22px;
+    border-radius: 18px;
+    margin-top: 20px;
+    min-height: 120px;
+    line-height: 1.9;
+    color: #fff0f3;
+    animation: muncul .8s;
+}
+
+@keyframes muncul {
+    from {opacity:0;transform:translateY(15px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.heart {
+    font-size: 32px;
+    margin: 18px;
+    animation: detak 1s infinite;
+}
+
+@keyframes detak {
+    50% {transform:scale(1.25);}
+}
+
+.star {
+    position: fixed;
+    pointer-events: none;
+    animation: terbang 6s linear infinite;
+    z-index: -1;
+}
+
+@keyframes terbang {
+    from {transform:translateY(100vh) rotate(0deg);opacity:1;}
+    to {transform:translateY(-10vh) rotate(360deg);opacity:0;}
+}
+
+.footer {
+    color: #ffd2b2;
+    margin-top: 25px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="opening">
+    <div class="heart">❤️</div>
+    <h1>Hey, SAYANGGG!!...</h1>
+    <p>
+        Ada sesuatu yang ingin aku sampaikan
+        khusus untukmu.
+        <br><br>
+        Sebuah pesan kecil yang mungkin
+        bisa membuat harimu lebih indah.
+        <br><br>
+        Sudah siap membukanya? 🌹
+    </p>
+
+    <button onclick="buka()">Buka Pesan ❤️</button>
+</div>
+
+<div id="main" class="hidden">
+
+    <h1>Happy Birthday! 🎂</h1>
+
+    <img src="IMG-20260926-WA0009.jpg" class="photo" alt="Gabrielle">
+
+    <div class="name">
+        Gabrielle Kristyara<br>
+        Tembang Langit ❤️
+    </div>
+
+    <p>
+        Hari ini dunia merayakan hadirnya
+        seseorang yang begitu istimewa.
+        <br>
+        Selamat bertambah usia yang ke 16 tahun AIKKKK,
+        Semoga kebahagiaan selalu menyertaimu. 🌹
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <h3 style="color:#ffd6df;">
+        Ada beberapa pesan untukmu...
+    </h3>
+
+    <button onclick="pesan(1)">Pesan Pertama 💌</button>
+    <button onclick="pesan(2)">Pesan Kedua 🌷</button>
+    <button onclick="pesan(3)">Pesan Ketiga ❤️</button>
+    <button onclick="pesan(4)">Pesan Terakhir 🥺</button>
+
+    <div id="isiPesan" class="message-box hidden"></div>
+
+    <div class="footer">
+        MADE WITH LOVE ❤️
+    </div>
+
+</div>
+</div>
+
+<script>
+
+function buka() {
+    document.getElementById("opening").classList.add("hidden");
+    document.getElementById("main").classList.remove("hidden");
+}
+
+function pesan(n) {
+
+const isi = {
+1: "💌 Pesan pertama... Semoga di usia yang baru ini, kamu selalu diberikan kesehatan, kebahagiaan, dan kekuatan. Semoga setiap hari selalu punya alasan untuk tersenyum. aminnnn",
+
+2: "🌷 Pesan kedua... Jangan pernah kamu merasa sendirian, aku selalu disampingmu dan siap menemani disetiap harimu.",
+
+3: "❤️ Pesan ketiga... Semoga semua impian yang kamu simpan dalam diam bisa menjadi kenyataan. Semoga segala hal baik datang menghampirimu, dan semoga langkahmu selalu dipenuhi keberuntungan.",
+
+4: "🥺 Pesan terakhir... Aku tidak tahu bagaimana hari-harimu ke depannya, tetapi aku berharap kamu selalu menemukan kebahagiaan di setiap perjalanan. Terima kasih sudah menjadi kesayanganku yang luar biasa. Selamat ulang tahun. Semoga senyummu tidak pernah hilang. You deserve all the beautiful things in this world. ❤️🌹"
+};
+
+const box = document.getElementById("isiPesan");
+
+box.classList.remove("hidden");
+box.innerHTML = isi[n];
+
+box.style.animation = "none";
+box.offsetHeight;
+box.style.animation = "muncul .8s";
+}
+
+for(let i=0;i<30;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.innerHTML=["❤️","🌹","✨","💕"][Math.floor(Math.random()*4)];
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=(4+Math.random()*6)+"s";
+    star.style.fontSize=(12+Math.random()*15)+"px";
+    document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
